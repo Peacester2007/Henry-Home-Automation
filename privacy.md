@@ -1,6 +1,6 @@
 # Henry Home Automation Privacy Policy
 
-**Effective Date: August 24, 2026**
+**Effective Date: August 24, 2026** (Google account data section added January 1, 2027)
 
 Henry Home Automation is a private, family-use home and RV automation system. It is not a commercial messaging service and is not available for public registration.
 
@@ -51,6 +51,40 @@ Recipients may reply **HELP** for assistance.
 ## Data Retention
 
 Phone numbers and related configuration information are retained only while the recipient participates in the family notification system.
+
+## Google Account Data (Email Sorting)
+
+The email-sorting feature connects to the owner's own Gmail account through Google's API, with the owner's consent on Google's sign-in screen. It is used only for the owner's own accounts.
+
+**What it accesses**
+
+- Read-only access to Gmail (`gmail.readonly`): the headers and text of new messages.
+- Only if the owner turns on labelling or filing: permission to change labels (`gmail.modify`), used only to add a "To be archived" label or move a message out of the inbox, and to undo that.
+- It never sends, deletes or permanently removes email, and never asks for permission to do so.
+
+**How it is used**
+
+- Each new message is checked against the owner's own rules (for example, senders the owner marked as important).
+- If the rules can't decide, the text of that one message (up to about 6,000 characters) is given to an AI model to choose one of the three categories and write a one-sentence summary. This is normally a model running on the owner's own computers. For personal mail it may be a cloud AI service used under the owner's own account. Business mail goes to a cloud service only if that service does not keep the data.
+- The result is shown only to the owner.
+
+**What is stored, and where**
+
+- On the owner's own computer only: each message's sender, subject, category, short summary and what was done, so the owner can review and undo it.
+- The Google sign-in token is stored encrypted on the owner's computer, never in a shared or public location.
+- Nothing is stored on any website, including this one.
+
+**Sharing**
+
+Google user data is not sold, not shared with anyone else, not used for advertising, and not used to train or improve general AI models. The only transfer is the single-message request to an AI model described above, done solely to provide the sorting feature to the owner.
+
+**Limited Use**
+
+Henry Home Automation's use and transfer of information received from Google APIs to any other app will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
+
+**Removing access**
+
+The owner can disconnect the mailbox in the app at any time, and can revoke access in their Google Account under Security, Third-party apps and services. Disconnecting deletes the stored sign-in token.
 
 ## Changes to This Policy
 
