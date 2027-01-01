@@ -61,9 +61,10 @@ The email-sorting feature connects to the owner's own Gmail account through Goog
 **What it accesses**
 
 - Read-only access to Gmail (`gmail.readonly`).
-- Only if the owner turns on labelling or filing, the app asks for `gmail.modify` instead. Google describes that permission more broadly (it would allow composing, sending or trashing mail). The app uses it only to add or remove a "To be archived" label, to move a message out of the inbox or back, and to undo those changes.
+- Only if the owner turns on labelling or filing, the app asks for `gmail.modify` instead. Google describes that permission more broadly (it would allow composing, sending or trashing mail). The app uses it only to organise mail it has already sorted: it may add a "To be archived" label or a label for one of the folders the owner has set up (such as Bids, Receipts or Shipping), and it may move a message out of the inbox or back. It reuses labels that already exist in the mailbox, matched by exact name, and creates a label only when a folder the owner listed does not exist yet. It never renames, deletes or empties a label or folder, and never changes mailbox settings or filters. Undoing a change removes only the label the app added and returns the message to the inbox.
 - The app never sends, drafts, trashes or deletes email. It never asks for full mailbox access (`https://mail.google.com/`) or for send, compose or settings permissions.
 - When the owner asks, it also reads existing mail: older inbox messages, if the owner starts sorting the backlog, and, on request, a read-only review of the last 90 days. That review reads the headers of received and sent mail, plus the web-site names of links in up to 150 messages. It is used to draft lists of important senders and trusted link sites, which the owner must approve. Attachments are never opened and links are never visited.
+- When the owner asks for suggested sorting rules, it reads, without changing anything, the sender and the label names of mail the owner labelled in the past year (not the message text), to suggest which senders belong in which folder. The suggestions are applied only if the owner approves them.
 
 **How it is used**
 
@@ -74,7 +75,7 @@ The email-sorting feature connects to the owner's own Gmail account through Goog
 
 **What is stored, and where**
 
-- On the owner's own computer only: for each message, its Gmail message and thread IDs, sender address and name, subject, whether the sender was verified, the category, reason and warning codes, the short summary, the names of linked web sites, which model sorted it, and what was done (with the previous label state, so it can be undone). Also: lists of sender addresses seen, the drafted and approved lists of important senders and trusted link sites, and the mailbox address. Message bodies and attachments are not stored.
+- On the owner's own computer only: for each message, its Gmail message and thread IDs, sender address and name, subject, whether the sender was verified, the category, reason and warning codes, the short summary, the names of linked web sites, which model sorted it, which folder it was filed to, and what was done (with the previous label state, so it can be undone). Also: lists of sender addresses seen, the drafted and approved lists of important senders, trusted link sites and folder rules, the owner's folder settings, and the mailbox address. Message bodies and attachments are not stored.
 - These records are kept on the owner's computer until the owner deletes the database.
 - The Google sign-in token is stored encrypted with the owner's password on the owner's computer, never in a shared or public location.
 - Nothing is stored on any website, including this one.
