@@ -63,12 +63,12 @@ The email-sorting feature connects to the owner's own Gmail account through Goog
 - Read-only access to Gmail (`gmail.readonly`).
 - Only if the owner turns on labelling or filing, the app asks for `gmail.modify` instead. Google describes that permission more broadly (it would allow composing, sending or trashing mail). The app uses it only to add or remove a "To be archived" label, to move a message out of the inbox or back, and to undo those changes.
 - The app never sends, drafts, trashes or deletes email. It never asks for full mailbox access (`https://mail.google.com/`) or for send, compose or settings permissions.
-- When the owner asks, it also reads existing mail: older inbox messages, if the owner starts sorting the backlog, and a one-time read-only review of the last 90 days. That review reads the headers of received and sent mail, plus the web-site names of links in up to 150 messages. It is used to draft lists of important senders and trusted link sites, which the owner must approve. Attachments are never opened and links are never visited.
+- When the owner asks, it also reads existing mail: older inbox messages, if the owner starts sorting the backlog, and, on request, a read-only review of the last 90 days. That review reads the headers of received and sent mail, plus the web-site names of links in up to 150 messages. It is used to draft lists of important senders and trusted link sites, which the owner must approve. Attachments are never opened and links are never visited.
 
 **How it is used**
 
 - Each new message is checked against the owner's own rules (for example, senders the owner marked as important).
-- If the rules can't decide, that one message is given to an AI model to choose one of the three categories and write a one-sentence summary. The model sees the sender, subject, date, attachment names (not their contents), the web-site names of links, and up to about 6,000 characters of the text.
+- If the rules can't decide, that one message is given to an AI model to choose one of the three categories. For each message sorted as "needs you" (by the rules or by the model), that message is also given to an AI model to write a one-sentence summary. The model sees the sender, subject, date, attachment names (not their contents), the web-site names of links, and up to about 6,000 characters of the text.
 - A model running on the owner's own computers is always tried first. For personal mail, if none is available, it may be OpenAI's API, used under the owner's own API account. Under OpenAI's API terms, this data is not used to train its models, though OpenAI may keep requests for a limited time for abuse monitoring. Business mail is sent to a cloud service only if the owner has recorded that service as keeping no data (zero data retention).
 - The results are shown only to the owner.
 
@@ -81,7 +81,7 @@ The email-sorting feature connects to the owner's own Gmail account through Goog
 
 **Sharing**
 
-Google user data is not sold, not shared with anyone else, not used for advertising, and not used to develop, improve or train generalized AI or machine-learning models. The only transfer is the single-message request to an AI model described above, done solely to provide the sorting feature to the owner.
+Google user data is not sold, not shared with anyone else, not used for advertising, and not used to develop, improve or train generalized AI or machine-learning models. The only transfers are the one-message requests to an AI model described above, done solely to provide the sorting feature to the owner.
 
 **Limited Use**
 
