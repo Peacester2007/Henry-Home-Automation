@@ -82,7 +82,11 @@ The email-sorting feature connects to the owner's own Gmail account through Goog
 
 **Sharing**
 
-Google user data is not sold, not shared with anyone else, not used for advertising, and not used to develop, improve or train generalized AI or machine-learning models. The only transfers are the one-message requests to an AI model described above, done solely to provide the sorting feature to the owner.
+Google user data is not sold, not shared with anyone else, not used for advertising, and not used to develop, improve or train generalized AI or machine-learning models. The only transfers are the one-message requests to an AI model and the offer records for the owner's own deals app, both described here, done solely to provide these features to the owner.
+
+**Deals app on the owner's computer**
+
+Besides the AI model used to sort mail, one other part of the same personal system receives Google user data: a deals app that runs on the owner's own computer. For email sorted into "Deals and Promotions", the gateway keeps a short offer record for it: the sender's display name and domain, whether the sender was verified, the subject line, any coupon codes with a few words around them, a discount phrase, an expiry date if one is stated, warning flags, and the links in the email exactly as written. It never passes on email bodies, attachments or any email address; the owner's own addresses appear as "[you]", and any link that contains one is left out. Links that could sign in to, reset or change an account, or that carry a session or sign-in token, are never kept. Links carrying other tracking identifiers are kept but marked as tracked. The gateway never opens or checks these links. Email held in the inbox for a serious warning (failed sender checks, a look-alike sender, payment-detail changes) produces no offer. Offer records are deleted after 180 days, and the owner can turn the feed off for each mailbox.
 
 **Limited Use**
 
